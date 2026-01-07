@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Planejamento de Maketing 2026 - Aumento de Visibilidade e Vendas | Salgados & Kits</title>
+
+<style>
+    :root {
+        --bg-main: #05060a;
+        --bg-card: #11131a;
+        --bg-card-alt: #171a22;
+        --border-card: #252838;
+        --text-main: #e5e7eb;
+        --text-muted: #9ca3af;
+        --accent-primary: #22c55e;
+        --accent-secondary: #3b82f6;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+        margin: 0;
+        padding: 0;
+        background: radial-gradient(circle at top, #111827 0, #020617 55%);
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Inter", Arial, sans-serif;
+        color: var(--text-main);
+    }
+
+    .container {
+        width: 95%;
+        max-width: 1120px;
+        margin: 24px auto 40px;
+    }
+
+    h1 {
+        font-size: 26px;
+        font-weight: 700;
+        margin: 0 0 18px;
+        letter-spacing: 0.02em;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .pill {
+        font-size: 11px;
+        padding: 3px 9px;
+        border-radius: 999px;
+        border: 1px solid #1f2937;
+        background: linear-gradient(135deg, #111827, #020617);
+        color: var(--text-muted);
+        white-space: nowrap;
+    }
+
+    .card {
+        background: linear-gradient(145deg, var(--bg-card), var(--bg-card-alt));
+        border: 1px solid var(--border-card);
+        border-radius: 12px;
+        padding: 14px 16px 10px;
+        margin-bottom: 14px;
+        box-shadow: 0 12px 25px rgba(15,23,42,0.75);
+    }
+
+    .card-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        cursor: pointer;
+        user-select: none;
+        gap: 10px;
+    }
+
+    .card-header-left {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-width: 0;
+    }
+
+    .card-title {
+        font-size: 15px;
+        font-weight: 600;
+        line-height: 1.2;
+    }
+
+    .arrow {
+        font-size: 15px;
+        width: 16px;
+        text-align: center;
+        color: var(--accent-secondary);
+        flex: 0 0 auto;
+    }
+
+    .tag {
+        padding: 4px 10px;
+        border-radius: 999px;
+        font-size: 11px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        flex: 0 0 auto;
+        white-space: nowrap;
+    }
+
+    .alta   { background: #ef44441f; color: #f97373; border: 1px solid #f9737380; }
+    .media  { background: #facc151f; color: #fde047; border: 1px solid #fde04780; }
+    .normal { background: #22c55e1f; color: #4ade80; border: 1px solid #4ade8080; }
+
+    .content {
+        margin-top: 10px;
+        display: none;
+        animation: fadeIn 0.25s forwards;
+        font-size: 14px;
+        line-height: 1.6;
+        color: var(--text-main);
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(-4px); }
+        to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .card-body {
+        border-radius: 8px;
+        padding: 4px 2px 2px;
+    }
+
+    .card-body.editing {
+        outline: 1px solid var(--accent-secondary);
+        background: #020617cc;
+        padding: 10px;
+    }
+
+    .subtitulo {
+        font-size: 14px;
+        margin-top: 10px;
+        font-weight: 700;
+        color: #a5b4fc;
+    }
+
+    p { margin: 4px 0 8px; color: var(--text-main); }
+    p b { color: var(--text-main); }
+
+    ul {
+        padding-left: 20px;
+        margin: 4px 0 10px;
+        color: var(--text-muted);
+    }
+
+    li { margin-bottom: 6px; }
+
+    .checklist li {
+        list-style: none;
+        position: relative;
+        padding-left: 26px;
+        margin-bottom: 8px;
+        color: var(--text-muted);
+    }
+    .checklist li::before{
+        content: "☐";
+        position: absolute;
+        left: 0;
+        top: 0;
+        color: #93c5fd;
+        font-size: 16px;
+        line-height: 1;
+    }
+
+    .card-actions {
+        margin-top: 10px;
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+    }
+
+    .card-actions button {
+        border-radius: 7px;
+        border: 1px solid #374151;
+        background: #020617;
+        color: #e5e7eb;
+        padding: 6px 11px;
+        font-size: 12px;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .card-actions button:hover:not([disabled]) {
+        border-color: var(--accent-secondary);
+    }
+
+    .card-actions button[disabled] {
+        opacity: 0.45;
+        cursor: default;
+    }
+
+    .btn-icon { font-size: 13px; }
+
+    .toast {
+        position: fixed;
+        bottom: 16px;
+        right: 16px;
+        background: #020617f2;
+        color: var(--text-main);
+        padding: 10px 14px;
+        border-radius: 999px;
+        font-size: 13px;
+        border: 1px solid #1f2937;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.6);
+        display: none;
+        z-index: 999;
+    }
+
+    .hint {
+        font-size: 12px;
+        color: var(--text-muted);
+        margin: 6px 0 16px;
+    }
+
+    @media (max-width: 600px) {
+        h1 { font-size: 20px; }
+        .card-title { font-size: 14px; }
+        .card-header { align-items: flex-start; }
+    }
+</style>
+</head>
+<body>
+<div class="container">
+    <h1>
+        Planejamento de Maketing 2026 | Aumento de Visibilidade e Vendas | Salgados & Kits
+        <span class="pill">Cards editáveis • checklist • versão template</span>
+    </h1>
+    <div class="hint">Dica: clique no título para abrir/fechar. Use <b>Editar</b> para ajustar texto e <b>Salvar</b> para guardar neste navegador (localStorage).</div>
+
+    <!-- CARD 1 -->
+    <div class="card">
+        <div class="card-header" onclick="toggleContent('c1')">
+            <div class="card-header-left">
+                <span class="arrow" id="arrow-c1">▶</span>
+                <span class="card-title">Auditoria rápida e briefing estratégico</span>
+            </div>
+            <span class="tag alta">Alta</span>
+        </div>
+        <div class="content" id="c1">
+            <div class="card-body" id="body-c1">
+                <p><b>Descrição:</b> Levantamento de presença atual no Instagram, análise de público, horários de maior movimento e principais ofertas; definição de KPIs para 60 dias.</p>
+
+                <div class="subtitulo">🎯 Objetivo</div>
+                <p>Realizar uma auditoria rápida da presença atual no Instagram (conteúdo, público, horários de pico e ofertas) e criar um briefing estratégico que subsidie a definição de KPIs SMART para os próximos 60 dias.</p>
+
+                <div class="subtitulo">🛠️ Execução</div>
+                <ul class="checklist">
+                    <li>Obter acesso irrestrito ao Instagram e Instagram Insights.</li>
+                    <li>Coletar dados dos últimos 60 dias (alcance, impressões, engajamento e demografia).</li>
+                    <li>Revisar posts/stories/reels e identificar padrões de formatos e temas.</li>
+                    <li>Analisar horários/dias de maior atividade do público (Insights).</li>
+                    <li>Mapear principais ofertas promovidas (bio, links, posts e stories).</li>
+                    <li>Benchmark rápido com 2–3 concorrentes.</li>
+                    <li>Propor 3–5 KPIs SMART para 60 dias.</li>
+                    <li>Compilar documento de briefing e apresentar ao stakeholder para validação.</li>
+                </ul>
+
+                <div class="subtitulo">✅ Conclusão</div>
+                <ul>
+                    <li>Documento “Auditoria Rápida e Briefing Estratégico de Instagram” finalizado e aprovado.</li>
+                    <li>KPIs propostos com metas quantificáveis para 60 dias.</li>
+                    <li>Recomendações iniciais para otimização da plataforma.</li>
+                </ul>
+            </div>
+            <div class="card-actions">
+                <button id="edit-c1" onclick="startEdit('c1', event)"><span class="btn-icon">✏️</span>Editar</button>
+                <button id="save-c1" onclick="saveEdit('c1', event)" disabled><span class="btn-icon">💾</span>Salvar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- CARD 2 -->
+    <div class="card">
+        <div class="card-header" onclick="toggleContent('c2')">
+            <div class="card-header-left">
+                <span class="arrow" id="arrow-c2">▶</span>
+                <span class="card-title">Otimização do perfil do Instagram</span>
+            </div>
+            <span class="tag alta">Alta</span>
+        </div>
+        <div class="content" id="c2">
+            <div class="card-body" id="body-c2">
+                <p><b>Descrição:</b> Atualizar bio com CTA para WhatsApp/Link de pedidos, criar destaques (Cardápio, Kits, Promoções, Horários) e padronizar identidade visual para posts e stories.</p>
+
+                <div class="subtitulo">🎯 Objetivo</div>
+                <p>Otimizar o perfil para converter visitantes em clientes e fortalecer a identidade da marca com CTAs diretos, destaques informativos e padrão visual consistente.</p>
+
+                <div class="subtitulo">🛠️ Execução</div>
+                <ul class="checklist">
+                    <li>Definir link (WhatsApp/Link de pedidos) e texto da bio com CTA.</li>
+                    <li>Atualizar a bio e validar clique/rota do link.</li>
+                    <li>Coletar conteúdos (fotos/textos) para destaques.</li>
+                    <li>Criar capas padronizadas para: Cardápio, Kits, Promoções, Horários.</li>
+                    <li>Publicar stories e salvar nos destaques correspondentes.</li>
+                    <li>Definir paleta, fontes e estilo (posts + stories).</li>
+                    <li>Criar 3–5 templates de posts e 3–5 de stories (Canva/Adobe Express).</li>
+                    <li>Validar com responsável antes de publicar em massa.</li>
+                </ul>
+
+                <div class="subtitulo">✅ Conclusão</div>
+                <ul>
+                    <li>Bio atualizada com CTA funcional.</li>
+                    <li>4 destaques criados e populados com capas padronizadas.</li>
+                    <li>Templates/guia visual definidos para manter consistência.</li>
+                </ul>
+            </div>
+            <div class="card-actions">
+                <button id="edit-c2" onclick="startEdit('c2', event)"><span class="btn-icon">✏️</span>Editar</button>
+                <button id="save-c2" onclick="saveEdit('c2', event)" disabled><span class="btn-icon">💾</span>Salvar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- CARD 3 -->
+    <div class="card">
+        <div class="card-header" onclick="toggleContent('c3')">
+            <div class="card-header-left">
+                <span class="arrow" id="arrow-c3">▶</span>
+                <span class="card-title">Plano de conteúdo 30 dias focado em salgados e kits</span>
+            </div>
+            <span class="tag alta">Alta</span>
+        </div>
+        <div class="content" id="c3">
+            <div class="card-body" id="body-c3">
+                <p><b>Descrição:</b> Criar calendário de posts e stories com temas: produtos, kits festa, depoimentos, bastidores e horários de pico; incluir 2 Reels/semana e 3 stories diários.</p>
+
+                <div class="subtitulo">🎯 Objetivo</div>
+                <p>Elaborar um calendário mensal (30 dias) com foco em salgados e kits de festa para aumentar visibilidade, engajamento e potencial de vendas.</p>
+
+                <div class="subtitulo">🛠️ Execução</div>
+                <ul class="checklist">
+                    <li>Analisar Insights para identificar horários de pico.</li>
+                    <li>Definir blocos de conteúdo semanais (temas fixos).</li>
+                    <li>Planejar no mínimo 2 Reels por semana.</li>
+                    <li>Estruturar 3 stories por dia (com horários sugeridos).</li>
+                    <li>Rascunhar copies e CTAs alinhados à identidade da marca.</li>
+                    <li>Definir ideias visuais (foto/vídeo/carrossel/templates).</li>
+                    <li>Montar calendário (Sheets/Trello/mLabs/Later) com colunas: data, tema, formato, copy, visual, horário.</li>
+                    <li>Revisar e homologar com responsável do marketing.</li>
+                </ul>
+
+                <div class="subtitulo">✅ Conclusão</div>
+                <ul>
+                    <li>Calendário completo de 30 dias aprovado.</li>
+                    <li>Posts e stories com frequência e temas definidos.</li>
+                    <li>Indicação de formato e CTA para cada peça.</li>
+                </ul>
+            </div>
+            <div class="card-actions">
+                <button id="edit-c3" onclick="startEdit('c3', event)"><span class="btn-icon">✏️</span>Editar</button>
+                <button id="save-c3" onclick="saveEdit('c3', event)" disabled><span class="btn-icon">💾</span>Salvar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- CARD 4 -->
+    <div class="card">
+        <div class="card-header" onclick="toggleContent('c4')">
+            <div class="card-header-left">
+                <span class="arrow" id="arrow-c4">▶</span>
+                <span class="card-title">Produção de criativos essenciais (fotos + vídeos curtos)</span>
+            </div>
+            <span class="tag media">Média</span>
+        </div>
+        <div class="content" id="c4">
+            <div class="card-body" id="body-c4">
+                <p><b>Descrição:</b> Sessão de fotos e vídeos curtos para Reels e anúncios focando combos salgados, kits de festa e best-sellers; entregar 15 peças otimizadas.</p>
+
+                <div class="subtitulo">🎯 Objetivo</div>
+                <p>Produzir 15 peças (fotos e/ou vídeos) otimizadas para feed, stories e anúncios, destacando combos, kits e best-sellers.</p>
+
+                <div class="subtitulo">🛠️ Execução</div>
+                <ul class="checklist">
+                    <li>Elaborar roteiro/briefing criativo e aprovar.</li>
+                    <li>Separar produtos e agendar local/data.</li>
+                    <li>Realizar sessão (captação ampla + variações).</li>
+                    <li>Selecionar melhores takes e fotos.</li>
+                    <li>Editar (cor, corte, legenda/texto gráfico se aplicável) e exportar: 1:1, 4:5 e 9:16.</li>
+                    <li>Organizar e renomear arquivos (ex: ProdutoX_Reels_02.mp4).</li>
+                    <li>Validar seleção final com responsável.</li>
+                </ul>
+
+                <div class="subtitulo">✅ Conclusão</div>
+                <ul>
+                    <li>15 peças finalizadas em pasta na nuvem, prontas para publicação.</li>
+                    <li>Lista/relatório das peças entregues + formatos.</li>
+                </ul>
+            </div>
+            <div class="card-actions">
+                <button id="edit-c4" onclick="startEdit('c4', event)"><span class="btn-icon">✏️</span>Editar</button>
+                <button id="save-c4" onclick="saveEdit('c4', event)" disabled><span class="btn-icon">💾</span>Salvar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- CARD 5 -->
+    <div class="card">
+        <div class="card-header" onclick="toggleContent('c5')">
+            <div class="card-header-left">
+                <span class="arrow" id="arrow-c5">▶</span>
+                <span class="card-title">Configuração de conta de anúncios e pixel básico</span>
+            </div>
+            <span class="tag alta">Alta</span>
+        </div>
+        <div class="content" id="c5">
+            <div class="card-body" id="body-c5">
+                <p><b>Descrição:</b> Criar/ajustar conta Meta Ads, vincular Instagram e Facebook, instalar pixel no link de pedidos/landing e configurar eventos essenciais (cliques em WhatsApp/order).</p>
+
+                <div class="subtitulo">🎯 Objetivo</div>
+                <p>Configurar uma estrutura mínima no Meta Ads com Pixel e eventos-chave para rastrear e otimizar campanhas voltadas para mensagens e pedidos.</p>
+
+                <div class="subtitulo">🛠️ Execução</div>
+                <ul class="checklist">
+                    <li>Acessar Meta Business Suite e verificar/criar conta de anúncios.</li>
+                    <li>Vincular Página Facebook + Conta Instagram ao gerenciador.</li>
+                    <li>Criar Pixel no Gerenciador de Eventos.</li>
+                    <li>Instalar Pixel (integração nativa / GTM / manual no &lt;head&gt;).</li>
+                    <li>Configurar eventos padrão: PageView, ViewContent, InitiateCheckout, Purchase (quando aplicável).</li>
+                    <li>Configurar eventos personalizados: WhatsApp_Click e Order_Submitted/Submit_Form.</li>
+                    <li>Testar no Pixel Helper + “Testar eventos” e registrar evidências.</li>
+                    <li>Apresentar e validar com responsável.</li>
+                </ul>
+
+                <div class="subtitulo">✅ Conclusão</div>
+                <ul>
+                    <li>Conta e ativos vinculados e funcionando.</li>
+                    <li>Pixel instalado e eventos disparando corretamente.</li>
+                    <li>Relatório de testes (Pixel Helper / Gerenciador de Eventos).</li>
+                </ul>
+            </div>
+            <div class="card-actions">
+                <button id="edit-c5" onclick="startEdit('c5', event)"><span class="btn-icon">✏️</span>Editar</button>
+                <button id="save-c5" onclick="saveEdit('c5', event)" disabled><span class="btn-icon">💾</span>Salvar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- CARD 6 -->
+    <div class="card">
+        <div class="card-header" onclick="toggleContent('c6')">
+            <div class="card-header-left">
+                <span class="arrow" id="arrow-c6">▶</span>
+                <span class="card-title">Campanha local de tráfego para WhatsApp (1ª onda)</span>
+            </div>
+            <span class="tag alta">Alta</span>
+        </div>
+        <div class="content" id="c6">
+            <div class="card-body" id="body-c6">
+                <p><b>Descrição:</b> Criar campanha paga de alcance e tráfego com segmentação local, promovendo kits de festa e salgados com CTA para WhatsApp, otimizada para mensagens.</p>
+
+                <div class="subtitulo">🎯 Objetivo</div>
+                <p>Lançar a 1ª onda de anúncios para gerar conversas qualificadas via WhatsApp na região, promovendo kits e salgados.</p>
+
+                <div class="subtitulo">🛠️ Execução</div>
+                <ul class="checklist">
+                    <li>Definir objetivo da campanha (Tráfego/Engajamento → Mensagens WhatsApp).</li>
+                    <li>Configurar segmentação geográfica (raio/CEP) e interesses relevantes.</li>
+                    <li>Criar mínimo 3 variações de criativos (imagem/vídeo + copy).</li>
+                    <li>Configurar CTA “Enviar mensagem” com link WhatsApp funcional.</li>
+                    <li>Definir orçamento e programação de veiculação.</li>
+                    <li>Alinhar e aprovar criativos antes de publicar.</li>
+                    <li>Publicar e monitorar primeiras horas (aprovação, entrega, métricas iniciais).</li>
+                </ul>
+
+                <div class="subtitulo">✅ Conclusão</div>
+                <ul>
+                    <li>Campanha publicada e ativa.</li>
+                    <li>3 conjuntos/anúncios com criativos aprovados.</li>
+                    <li>Métricas iniciais disponíveis no Ads Manager.</li>
+                </ul>
+            </div>
+            <div class="card-actions">
+                <button id="edit-c6" onclick="startEdit('c6', event)"><span class="btn-icon">✏️</span>Editar</button>
+                <button id="save-c6" onclick="saveEdit('c6', event)" disabled><span class="btn-icon">💾</span>Salvar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- CARD 7 -->
+    <div class="card">
+        <div class="card-header" onclick="toggleContent('c7')">
+            <div class="card-header-left">
+                <span class="arrow" id="arrow-c7">▶</span>
+                <span class="card-title">Estruturação de cardápio padronizado e kit de propostas</span>
+            </div>
+            <span class="tag alta">Alta</span>
+        </div>
+        <div class="content" id="c7">
+            <div class="card-body" id="body-c7">
+                <p><b>Descrição:</b> Desenvolver cardápio digital padronizado (preços, combos, fotos) e modelos de proposta/pedido para WhatsApp.</p>
+
+                <div class="subtitulo">🎯 Objetivo</div>
+                <p>Padronizar cardápio e modelos de proposta/pedido para acelerar cotações e aumentar taxa de fechamento via WhatsApp.</p>
+
+                <div class="subtitulo">🛠️ Execução</div>
+                <ul class="checklist">
+                    <li>Coletar lista de produtos, descrições, preços e fotos (1080x1080+).</li>
+                    <li>Definir estrutura de combos e ofertas.</li>
+                    <li>Criar template de cardápio no Canva (identidade visual).</li>
+                    <li>Popular cardápio e exportar (PDF/imagens) para mobile/WhatsApp.</li>
+                    <li>Criar 3 modelos: Proposta Padrão, Proposta Combo, Pedido Final (com campos variáveis).</li>
+                    <li>Testar envio via WhatsApp (legibilidade, links, tamanho).</li>
+                    <li>Validar com comercial/marketing e ajustar.</li>
+                    <li>Organizar tudo em pasta (Drive) com nomes padronizados.</li>
+                </ul>
+
+                <div class="subtitulo">✅ Conclusão</div>
+                <ul>
+                    <li>Cardápio digital padronizado aprovado.</li>
+                    <li>3 modelos de proposta/pedido prontos para copiar/colar e editar.</li>
+                </ul>
+            </div>
+            <div class="card-actions">
+                <button id="edit-c7" onclick="startEdit('c7', event)"><span class="btn-icon">✏️</span>Editar</button>
+                <button id="save-c7" onclick="saveEdit('c7', event)" disabled><span class="btn-icon">💾</span>Salvar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- CARD 8 -->
+    <div class="card">
+        <div class="card-header" onclick="toggleContent('c8')">
+            <div class="card-header-left">
+                <span class="arrow" id="arrow-c8">▶</span>
+                <span class="card-title">Templates e fluxos de resposta no WhatsApp</span>
+            </div>
+            <span class="tag alta">Alta</span>
+        </div>
+        <div class="content" id="c8">
+            <div class="card-body" id="body-c8">
+                <p><b>Descrição:</b> Criar templates (apresentação, confirmação, upsell, pós-venda) e configurar respostas rápidas + etiquetas no WhatsApp Business.</p>
+
+                <div class="subtitulo">🎯 Objetivo</div>
+                <p>Padronizar e agilizar o atendimento no WhatsApp, reduzindo tempo de resposta e aumentando conversão/recorrência.</p>
+
+                <div class="subtitulo">🛠️ Execução</div>
+                <ul class="checklist">
+                    <li>Rascunhar 4 templates principais (apresentação, confirmação, upsell, pós-venda).</li>
+                    <li>Definir FAQs e criar no mínimo 5 respostas rápidas com atalhos (/ola, /pagamento...).</li>
+                    <li>Definir no mínimo 5 etiquetas (Novo contato, Pedido pendente, Pagamento confirmado...).</li>
+                    <li>Alinhar e aprovar com equipe antes de configurar.</li>
+                    <li>Configurar tudo no WhatsApp Business (app/web).</li>
+                    <li>Testar envio e aplicação de etiquetas.</li>
+                    <li>Documentar templates/atalhos/etiquetas em um doc interno.</li>
+                </ul>
+
+                <div class="subtitulo">✅ Conclusão</div>
+                <ul>
+                    <li>4 templates configurados + 5 respostas rápidas + 5 etiquetas.</li>
+                    <li>Documento de referência entregue para a equipe.</li>
+                </ul>
+            </div>
+            <div class="card-actions">
+                <button id="edit-c8" onclick="startEdit('c8', event)"><span class="btn-icon">✏️</span>Editar</button>
+                <button id="save-c8" onclick="saveEdit('c8', event)" disabled><span class="btn-icon">💾</span>Salvar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- CARD 9 -->
+    <div class="card">
+        <div class="card-header" onclick="toggleContent('c9')">
+            <div class="card-header-left">
+                <span class="arrow" id="arrow-c9">▶</span>
+                <span class="card-title">Treinamento básico da equipe de atendimento e vendas</span>
+            </div>
+            <span class="tag alta">Alta</span>
+        </div>
+        <div class="content" id="c9">
+            <div class="card-body" id="body-c9">
+                <p><b>Descrição:</b> Sessão prática com equipe para scripts, manejo de objeções, confirmação de pedidos e uso do WhatsApp Business/etiquetas; simulações nos horários de pico.</p>
+
+                <div class="subtitulo">🎯 Objetivo</div>
+                <p>Capacitar a equipe para atendimento padronizado e eficiente, com foco em conversão e experiência do cliente em horários de pico.</p>
+
+                <div class="subtitulo">🛠️ Execução</div>
+                <ul class="checklist">
+                    <li>Preparar material (scripts, objeções, fluxo de confirmação).</li>
+                    <li>Agendar sessão prática (role-play) com a equipe.</li>
+                    <li>Treinar respostas rápidas, etiquetas e boas práticas do WhatsApp Business.</li>
+                    <li>Simular atendimentos em cenários de pico e dar feedback imediato.</li>
+                    <li>Coletar feedback e listar melhorias contínuas.</li>
+                </ul>
+
+                <div class="subtitulo">✅ Conclusão</div>
+                <ul>
+                    <li>Equipe com proficiência demonstrada nos scripts e no WhatsApp Business.</li>
+                    <li>Simulações realizadas e alinhamento de padrão de atendimento.</li>
+                </ul>
+            </div>
+            <div class="card-actions">
+                <button id="edit-c9" onclick="startEdit('c9', event)"><span class="btn-icon">✏️</span>Editar</button>
+                <button id="save-c9" onclick="saveEdit('c9', event)" disabled><span class="btn-icon">💾</span>Salvar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- CARD 10 -->
+    <div class="card">
+        <div class="card-header" onclick="toggleContent('c10')">
+            <div class="card-header-left">
+                <span class="arrow" id="arrow-c10">▶</span>
+                <span class="card-title">Implementação de controle de leads e pedidos (CRM simples)</span>
+            </div>
+            <span class="tag media">Média</span>
+        </div>
+        <div class="content" id="c10">
+            <div class="card-body" id="body-c10">
+                <p><b>Descrição:</b> Montar planilha/CRM simples para registrar contatos, origem, status do pedido e follow-up; treinar uso mínimo.</p>
+
+                <div class="subtitulo">🎯 Objetivo</div>
+                <p>Centralizar registro e acompanhamento de leads/pedidos para medir conversão e garantir follow-up.</p>
+
+                <div class="subtitulo">🛠️ Execução</div>
+                <ul class="checklist">
+                    <li>Definir plataforma (Google Sheets/Excel).</li>
+                    <li>Criar estrutura com colunas (ID, Nome, WhatsApp, Origem, Status, Próximo follow-up, Responsável, Observações...).</li>
+                    <li>Configurar listas suspensas (Origem e Status).</li>
+                    <li>Testar inserção/atualização e validar layout.</li>
+                    <li>Criar mini-guia de uso (passo a passo).</li>
+                    <li>Treinar equipe por 30 min e validar primeiro uso.</li>
+                </ul>
+
+                <div class="subtitulo">✅ Conclusão</div>
+                <ul>
+                    <li>Planilha/CRM simples em uso com validações.</li>
+                    <li>Mini-guia entregue e equipe treinada.</li>
+                </ul>
+            </div>
+            <div class="card-actions">
+                <button id="edit-c10" onclick="startEdit('c10', event)"><span class="btn-icon">✏️</span>Editar</button>
+                <button id="save-c10" onclick="saveEdit('c10', event)" disabled><span class="btn-icon">💾</span>Salvar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- CARD 11 -->
+    <div class="card">
+        <div class="card-header" onclick="toggleContent('c11')">
+            <div class="card-header-left">
+                <span class="arrow" id="arrow-c11">▶</span>
+                <span class="card-title">Campanha de remarketing e engajamento (2ª onda)</span>
+            </div>
+            <span class="tag media">Média</span>
+        </div>
+        <div class="content" id="c11">
+            <div class="card-body" id="body-c11">
+                <p><b>Descrição:</b> Remarketing para quem interagiu no Instagram ou iniciou conversa no WhatsApp, promovendo ofertas específicas em horários de pico.</p>
+
+                <div class="subtitulo">🎯 Objetivo</div>
+                <p>Reengajar leads quentes (Instagram + WhatsApp) para acelerar conversão em pedidos com ofertas de kits/combos.</p>
+
+                <div class="subtitulo">🛠️ Execução</div>
+                <ul class="checklist">
+                    <li>Criar/selecionar audiências: Engajamento IG (90d) e Conversas WhatsApp (90d).</li>
+                    <li>Definir estrutura (um conjunto combinado e/ou ad sets separados para teste).</li>
+                    <li>Ativar programação de anúncios para horários de pico (ad scheduling).</li>
+                    <li>Configurar objetivo (Vendas/Engajamento) e orçamento.</li>
+                    <li>Subir criativos/copies aprovados + links corretos.</li>
+                    <li>Revisar tudo (audiências, horários, links, CTA) e publicar.</li>
+                    <li>Monitorar veiculação inicial e eventos.</li>
+                </ul>
+
+                <div class="subtitulo">✅ Conclusão</div>
+                <ul>
+                    <li>Campanha publicada com audiências de remarketing aplicadas e horários de pico configurados.</li>
+                    <li>Oferta por kit/combo com links validados.</li>
+                </ul>
+            </div>
+            <div class="card-actions">
+                <button id="edit-c11" onclick="startEdit('c11', event)"><span class="btn-icon">✏️</span>Editar</button>
+                <button id="save-c11" onclick="saveEdit('c11', event)" disabled><span class="btn-icon">💾</span>Salvar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- CARD 12 -->
+    <div class="card">
+        <div class="card-header" onclick="toggleContent('c12')">
+            <div class="card-header-left">
+                <span class="arrow" id="arrow-c12">▶</span>
+                <span class="card-title">Medição semanal e otimização contínua</span>
+            </div>
+            <span class="tag alta">Alta</span>
+        </div>
+        <div class="content" id="c12">
+            <div class="card-body" id="body-c12">
+                <p><b>Descrição:</b> Relatório semanal (alcance, mensagens, conversão em pedido, ticket médio) com ajustes táticos em campanhas, criativos e scripts durante 60 dias.</p>
+
+                <div class="subtitulo">🎯 Objetivo</div>
+                <p>Otimizar continuamente a performance por 60 dias, tomando decisões semanais com base em dados e testes.</p>
+
+                <div class="subtitulo">🛠️ Execução</div>
+                <ul class="checklist">
+                    <li>Extrair dados semanais (Meta Ads, Insights, CRM/planilha).</li>
+                    <li>Consolidar e analisar tendências vs metas.</li>
+                    <li>Atualizar dashboard (Looker/planilha) e gerar relatório.</li>
+                    <li>Propor ajustes (orçamento, segmentação, criativos, scripts) e alinhar aprovação.</li>
+                    <li>Implementar ajustes aprovados e validar impactos.</li>
+                    <li>Monitorar primeiras 24–48h e fazer micro-ajustes.</li>
+                </ul>
+
+                <div class="subtitulo">✅ Conclusão</div>
+                <ul>
+                    <li>Dashboard/relatório semanal entregue no 1º dia útil da semana.</li>
+                    <li>Ajustes implementados e validados nas plataformas.</li>
+                </ul>
+            </div>
+            <div class="card-actions">
+                <button id="edit-c12" onclick="startEdit('c12', event)"><span class="btn-icon">✏️</span>Editar</button>
+                <button id="save-c12" onclick="saveEdit('c12', event)" disabled><span class="btn-icon">💾</span>Salvar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- CARD 13 -->
+    <div class="card">
+        <div class="card-header" onclick="toggleContent('c13')">
+            <div class="card-header-left">
+                <span class="arrow" id="arrow-c13">▶</span>
+                <span class="card-title">Promoção pontual em horários de pico</span>
+            </div>
+            <span class="tag media">Média</span>
+        </div>
+        <div class="content" id="c13">
+            <div class="card-body" id="body-c13">
+                <p><b>Descrição:</b> Implementar oferta limitada (ex: desconto em combos) nos horários mais movimentados para testar elasticidade e aumentar pedidos.</p>
+
+                <div class="subtitulo">🎯 Objetivo</div>
+                <p>Testar a resposta do público a promoções em horários de pico e aumentar volume de pedidos sem sacrificar margem de forma descontrolada.</p>
+
+                <div class="subtitulo">🛠️ Execução</div>
+                <ul class="checklist">
+                    <li>Identificar 3 horários de pico (últimos 30 dias).</li>
+                    <li>Selecionar até 3 combos com boa margem para desconto.</li>
+                    <li>Definir desconto (ex: 15–20%) para aprovação.</li>
+                    <li>Configurar promoção com regra de horário (e-commerce/PDV).</li>
+                    <li>Testar ponta a ponta (exibição e aplicação do desconto).</li>
+                    <li>Ativar e monitorar 2 dias, extraindo dados (pedidos/receita/vendas dos combos).</li>
+                </ul>
+
+                <div class="subtitulo">✅ Conclusão</div>
+                <ul>
+                    <li>Promoção ativa e funcionando nos horários corretos.</li>
+                    <li>Relatório inicial de 2 dias com performance da ação.</li>
+                </ul>
+            </div>
+            <div class="card-actions">
+                <button id="edit-c13" onclick="startEdit('c13', event)"><span class="btn-icon">✏️</span>Editar</button>
+                <button id="save-c13" onclick="saveEdit('c13', event)" disabled><span class="btn-icon">💾</span>Salvar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- CARD 14 -->
+    <div class="card">
+        <div class="card-header" onclick="toggleContent('c14')">
+            <div class="card-header-left">
+                <span class="arrow" id="arrow-c14">▶</span>
+                <span class="card-title">Escopo inicial para agente de IA (pesquisa e requisitos)</span>
+            </div>
+            <span class="tag normal">Normal</span>
+        </div>
+        <div class="content" id="c14">
+            <div class="card-body" id="body-c14">
+                <p><b>Descrição:</b> Mapear oportunidades de automação com agente de IA (respostas automáticas, qualificação inicial, upsell) e listar requisitos técnicos para futura implementação.</p>
+
+                <div class="subtitulo">🎯 Objetivo</div>
+                <p>Documentar oportunidades e requisitos (técnicos e operacionais) para implementar um agente de IA com impacto direto em atendimento e vendas.</p>
+
+                <div class="subtitulo">🛠️ Execução</div>
+                <ul class="checklist">
+                    <li>Mapear gargalos no atendimento (Instagram/WhatsApp/outros canais).</li>
+                    <li>Definir cenários para qualificação automática de pedidos.</li>
+                    <li>Identificar momentos/padrões para upsell/cross-sell.</li>
+                    <li>Pesquisar soluções (ex: Dialogflow, Watson, etc.) e integrações necessárias (CRM, catálogo, banco de dados).</li>
+                    <li>Definir requisitos de segurança/privacidade (LGPD), volume e performance.</li>
+                    <li>Consolidar em documento e validar com Vendas/Atendimento/TI.</li>
+                </ul>
+
+                <div class="subtitulo">✅ Conclusão</div>
+                <ul>
+                    <li>Documento consolidado com oportunidades priorizadas e requisitos técnicos.</li>
+                    <li>Validação com áreas envolvidas para próximos passos.</li>
+                </ul>
+            </div>
+            <div class="card-actions">
+                <button id="edit-c14" onclick="startEdit('c14', event)"><span class="btn-icon">✏️</span>Editar</button>
+                <button id="save-c14" onclick="saveEdit('c14', event)" disabled><span class="btn-icon">💾</span>Salvar</button>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div class="toast" id="toast">Alterações salvas neste navegador ✅</div>
+
+<script>
+    const CARD_IDS = ['c1','c2','c3','c4','c5','c6','c7','c8','c9','c10','c11','c12','c13','c14'];
+    const STORAGE_PREFIX = 'plano_instagram_body_';
+
+    function toggleContent(id) {
+        const content = document.getElementById(id);
+        const arrow = document.getElementById('arrow-' + id);
+        if (!content || !arrow) return;
+
+        const isOpen = content.style.display === 'block';
+        content.style.display = isOpen ? 'none' : 'block';
+        arrow.textContent = isOpen ? '▶' : '▼';
+    }
+
+    function startEdit(id, event) {
+        event.stopPropagation();
+        const body = document.getElementById('body-' + id);
+        const saveBtn = document.getElementById('save-' + id);
+        const editBtn = document.getElementById('edit-' + id);
+        if (!body || !saveBtn || !editBtn) return;
+
+        body.contentEditable = 'true';
+        body.classList.add('editing');
+        saveBtn.disabled = false;
+        editBtn.disabled = true;
+        body.focus();
+    }
+
+    function saveEdit(id, event) {
+        event.stopPropagation();
+        const body = document.getElementById('body-' + id);
+        const saveBtn = document.getElementById('save-' + id);
+        const editBtn = document.getElementById('edit-' + id);
+        if (!body || !saveBtn || !editBtn) return;
+
+        body.contentEditable = 'false';
+        body.classList.remove('editing');
+        saveBtn.disabled = true;
+        editBtn.disabled = false;
+
+        try {
+            localStorage.setItem(STORAGE_PREFIX + id, body.innerHTML);
+            showToast('Alterações salvas neste navegador ✅');
+        } catch (e) {
+            console.warn('Erro ao salvar no localStorage', e);
+            showToast('Não foi possível salvar (localStorage indisponível).');
+        }
+    }
+
+    function restoreFromStorage() {
+        CARD_IDS.forEach(id => {
+            const stored = localStorage.getItem(STORAGE_PREFIX + id);
+            if (stored) {
+                const body = document.getElementById('body-' + id);
+                if (body) body.innerHTML = stored;
+            }
+        });
+
+        // Abre o primeiro card por padrão
+        const firstId = CARD_IDS[0];
+        const content = document.getElementById(firstId);
+        const arrow = document.getElementById('arrow-' + firstId);
+        if (content && arrow) {
+            content.style.display = 'block';
+            arrow.textContent = '▼';
+        }
+    }
+
+    function showToast(message) {
+        const toast = document.getElementById('toast');
+        if (!toast) return;
+        toast.textContent = message;
+        toast.style.display = 'block';
+        setTimeout(() => { toast.style.display = 'none'; }, 2200);
+    }
+
+    document.addEventListener('DOMContentLoaded', restoreFromStorage);
+</script>
+</body>
+</html>
